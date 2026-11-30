@@ -1,32 +1,5 @@
 # Release instructions
 
-## Before a release
-
-1. Make sure that [release.yml](.github/workflows/release.yml) is on the default branch.
-2. Use a GitHub CLI account with write access to `grisp/grisp_new`.
-3. Make sure that CI passed for the commit on the default branch.
-4. Make sure that the requested version is newer than the last release and is
-   absent from Git tags, GitHub Releases, and Hex. If it already exists, see
-   [Continue a release](#continue-a-release).
-5. Confirm the GitHub and Hex settings below with a package owner before the
-   first release or after changing those settings.
-
-### Release settings
-
-The GitHub `release` environment supplies the `RELEASE_SIGNING_KEY` secret and the `RELEASE_SIGNING_EMAIL` variable.
-Use the release bot's private GPG key and matching email. Set the
-`RELEASE_GPG_KEY_PASSPHRASE` secret for a protected key or remove the secret
-for an unprotected key. Replace any setup placeholders before dispatching.
-
-Restrict the environment to the `main` branch and require a GitHub reviewer
-other than the account that sends the request.
-
-On the [`grisp_new` package](https://hex.pm/packages/grisp_new), a full
-Hex owner must enable staged publishing and configure Workload Identity with
-repository owner `grisp`, repository `grisp_new`, workflow `release.yml`,
-and environment `release`. These settings require two-factor authentication
-on Hex. See [Hex Workload Identity](https://hex.pm/docs/workload-identity).
-
 ## Send a release request
 
 1. Replace `X.Y.Z` with the version that the user gives.
@@ -62,5 +35,6 @@ belongs to that run.
 
 Before retrying an upload failure, check the run log and Hex for an existing
 staged upload. If one is pending, use its approval link. If Hex reports
-`No matching workload identity`, have a Hex owner check the settings above
-before rerunning. Keep the original tag and GitHub release for recovery.
+`No matching workload identity`, ask a Hex owner to check the
+[Workload Identity settings](https://hex.pm/docs/workload-identity).
+Wait for the result before you select **Re-run all jobs**. Keep the original tag and GitHub release for recovery.
